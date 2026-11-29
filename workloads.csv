@@ -1,0 +1,5 @@
+
+userId,workloadName,workloadType,priority,submissionTime,deadline,estimatedDuration,cpu,ram,gpu
+1,Model Training,TRAINING,HIGH,2026-11-28T10:00:00,2026-11-29T10:00:00,120,4,16,1
+1,Image Recognition,INFERENCE,MEDIUM,2026-11-28T10:00:00,2026-11-30T10:00:00,60,2,8,0
+1,Data Processing,TRAINING,LOW,2026-11-28T10:00:00,2026-12-01T10:00:00,180,8,32,2

@@ -1,0 +1,7 @@
+# AetherGrid Database Configuration
+# Copy this file to db.properties and configure with your database credentials
+# DO NOT commit db.properties to version control
+
+db.url=jdbc:mysql://localhost:3306/aethergrid_db
+db.username=root
+db.password=your_password_here

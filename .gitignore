@@ -14,3 +14,9 @@ Thumbs.db
 
 # Temporary files
 *.log
+
+# Database credentials (never commit)
+db.properties
+
+# Generated reports
+WorkloadReport.txt

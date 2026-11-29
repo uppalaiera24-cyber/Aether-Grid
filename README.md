@@ -208,10 +208,9 @@ The implementation emphasizes:
 
 **Prerequisites:**
 
-- Java Development Kit (JDK)
+- Java Development Kit (JDK) 25 or higher
 - Apache NetBeans IDE
-- MySQL Server
-- MySQL database named `aethergrid_db`
+- MySQL Server (8.0 or higher)
 
 **Setup Instructions:**
 
@@ -225,19 +224,27 @@ The implementation emphasizes:
 
 3. Create the MySQL database:
 
-   ```sql
-   CREATE DATABASE aethergrid_db;
+   ```bash
+   mysql -u root -p < aethergridjdbc\ (1).sql
    ```
 
-4. Configure the database connection details in the project's `DatabaseConnection` class.
+4. **Configure database credentials:**
+   - Copy `db.properties.example` to `db.properties`
+   - Edit `db.properties` with your MySQL credentials:
+     ```properties
+     db.url=jdbc:mysql://localhost:3306/aethergrid_db
+     db.username=your_username
+     db.password=your_password
+     ```
+   - **Important:** Never commit `db.properties` to version control. This file is in `.gitignore` for security.
 
-5. Ensure the required MySQL JDBC driver is available to the project.
+5. Ensure the MySQL JDBC driver (connector) is available in your project libraries.
 
-6. Configure the database tables using the project's SQL schema.
+6. Clean and Build the project in NetBeans.
 
-7. Clean and Build the project in NetBeans.
+7. Run `Main.java` to launch AetherGrid.
 
-8. Run `Main.java` to launch AetherGrid.
+8. Select your role (Admin, Workload Submitter, or Operations Engineer) and use the console menu to interact with the system.
 
 ### Progress Evidence
 
