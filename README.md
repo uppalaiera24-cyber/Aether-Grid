@@ -1,124 +1,282 @@
-# ⚡ AetherGrid
-### Intelligent Energy-Aware Workload Scheduling Platform
+# AETHERGRID
+### Carbon-Aware AI Workload & Infrastructure Management System
 
-AetherGrid is a Java-based platform designed to intelligently schedule computing workloads in data centres by analysing workload priorities, deadlines, resource availability, electricity costs, and carbon intensity.
+AetherGrid is a Java-based, database-driven workload and infrastructure management system designed to organise, schedule, and execute AI workloads across compute infrastructure while considering resource availability and electricity grid conditions.
 
-Its rule-based Intelligent Decision Agent determines whether workloads should execute immediately, wait for a better energy window, or be rescheduled, helping optimise resource utilisation, reduce electricity costs, and minimise estimated carbon emissions.
+The system uses rule-based scheduling decisions to manage workloads efficiently, monitor infrastructure resources, and support energy-aware execution.
 
 ---
 
-## 📌 Problem Statement
+## 1. Problem Statement
 
-Modern data centres handle multiple computing workloads that compete for resources such as CPU, RAM, and GPU.
+AI workloads such as model training, inference, and data processing require significant computational resources, including CPU, RAM, and GPU. Managing multiple workloads efficiently becomes challenging when compute resources are limited and electricity prices and carbon intensity fluctuate.
 
-However, electricity prices and carbon intensity fluctuate over time, while different workloads have different priorities and deadlines.
+Traditional workload management approaches may overlook resource availability, execution priorities, deadlines, and environmental conditions.
 
-Traditional scheduling approaches may not adequately consider these changing energy conditions.
+AetherGrid addresses this problem through a centralised Java-based system that manages workload submission, scheduling, resource allocation, execution tracking, energy monitoring, and sustainability reporting.
 
-AetherGrid aims to address this challenge through intelligent, energy-aware workload scheduling.
+The intended users include administrators and infrastructure or workload operators who need to monitor and manage compute workloads.
 
-## 🎯 Project Objectives
+## 2. Project Objectives and Scope
 
-- Optimise workload scheduling based on priority and deadlines.
-- Monitor compute node resource availability.
-- Consider electricity tariffs and carbon intensity while scheduling.
-- Allocate CPU, RAM, and GPU efficiently.
-- Reduce estimated electricity costs and carbon emissions.
-- Maintain workload execution history and analytics.
+### Objectives
 
-## 🧠 Key Features
+- Provide a centralized platform for submitting and managing AI workloads.
+- Organize workloads according to priority and scheduling policies.
+- Allocate CPU, RAM, and GPU resources based on compute-node availability.
+- Make workload execution decisions using deadlines, electricity prices, carbon intensity, and renewable energy availability.
+- Support concurrent workload execution using Java multithreading.
+- Maintain execution records and workload status through database persistence.
+- Monitor energy and grid conditions.
+- Generate analytics and sustainability reports.
+- Provide a modular and maintainable Java application.
 
-- **Workload Management:** Submit and manage computing workloads.
-- **Energy-Aware Scheduling:** Consider electricity costs and carbon intensity.
-- **Intelligent Decision Agent:** Make rule-based scheduling decisions.
-- **Resource Allocation:** Manage CPU, RAM, and GPU allocation.
-- **Job Monitoring:** Track workload execution and status.
-- **Energy Analytics:** Estimate energy consumption, electricity costs, and carbon emissions.
-- **Reporting & Audit:** Maintain scheduling records and system reports.
+### Project Scope
 
-## 🏗️ System Modules
+AetherGrid currently includes six major functional modules:
 
-1. User & Authentication Management
-2. Data Centre & Infrastructure Management
-3. Workload Management
-4. Energy & Grid Monitoring
-5. Scheduling Engine
-6. Intelligent Decision Agent
-7. Resource Allocation
-8. Job Execution & Monitoring
-9. Energy & Carbon Analytics
-10. Reporting & Audit
+1. **Workload Management:** Submit, view, inspect, cancel, and import workloads.
+2. **Infrastructure & Compute Topology:** Manage compute nodes and their available resources.
+3. **Dispatch & Execution Engine:** Schedule workloads, make execution decisions, allocate resources, and track execution.
+4. **Energy & Grid Telemetry:** Record and monitor electricity prices, carbon intensity, and renewable energy availability.
+5. **Analytics & Sustainability Reports:** Analyze workload information and generate reports.
+6. **Account & Session Settings:** Provide role selection and session-related options.
 
-## ⚙️ Technology Stack
+The application is currently a console-based prototype. Actual AI model training and inference are outside its current execution scope; workload execution is simulated.
+
+## 3. Project Design & Prototype
+
+### Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Java | Core application development |
+| Object-Oriented Programming | Modular application design |
 | JDBC | Database connectivity |
-| MySQL | Data storage |
-| OOP | Modular application design |
-| Java Collections | Workload and resource management |
-| Multithreading | Concurrent workload execution |
+| MySQL | Persistent data storage |
+| Apache NetBeans | Development environment |
+| Git & GitHub | Version control and collaboration |
 
-## 🏛️ Architecture
+### Project Architecture
 
-AetherGrid follows a **Modular Monolithic Architecture**.
+AetherGrid follows a modular monolithic architecture, separating responsibilities into packages.
 
-The application is developed as a single Java application, internally organised into independent functional modules with clearly defined responsibilities.
+### Package Structure
 
-Each module communicates with other modules through appropriate classes, interfaces, and services.
+```text
+AetherGrid/
+│
+├── src/
+│   ├── main/
+│   ├── workload/
+│   ├── user/
+│   ├── infrastructure/
+│   ├── resource/
+│   ├── scheduling/
+│   ├── execution/
+│   ├── agent/
+│   ├── energy/
+│   ├── analytics/
+│   ├── reporting/
+│   ├── jdbc/
+│   └── exceptions/
+│
+├── nbproject/
+├── build.xml
+├── README.md
+└── workloads.csv
+```
 
-## 🔄 How It Works
+### Application Workflow
 
-1. A user logs into the platform and submits a workload.
-2. The system validates the workload and stores its details.
-3. The Scheduling Engine analyses workload priority, deadlines, available resources, and energy conditions.
-4. The Intelligent Decision Agent evaluates the available information and makes a scheduling decision.
-5. The Resource Allocation module reserves the required computing resources.
-6. The Job Execution module simulates workload execution and monitors its status.
-7. Energy Analytics estimates electricity consumption, costs, and carbon emissions.
-8. Reports and audit records are generated.
+1. The user selects an application role.
+2. The system displays the six-module main menu.
+3. Workloads are submitted manually or imported through CSV.
+4. Pending workloads are retrieved and sorted using the selected scheduling policy.
+5. The Workload Agent evaluates deadlines, priorities, and grid conditions.
+6. Suitable compute nodes are identified based on resource availability.
+7. Resources are allocated and execution records are created.
+8. Eligible workloads execute concurrently using separate Java threads.
+9. Synchronization protects shared compute-node resources during allocation and release.
+10. Execution status and records are updated in the database.
+11. Analytics and sustainability reports provide information about workload activity and energy conditions.
 
-## 🗄️ Database
+### Scheduling and Decision-Making
 
-AetherGrid uses MySQL to maintain information related to:
+The scheduling module supports policy-based workload ordering, including:
 
-- Users and roles
-- Data centres, clusters, and compute nodes
-- Workloads and scheduling policies
-- Grid conditions and scheduling decisions
-- Resource allocations and job executions
-- Energy records and audit logs
+- Priority-Based Scheduling
+- Deadline-Based Scheduling
 
-The proposed database design consists of 13 tables connected through primary key and foreign key relationships.
+The Workload Agent evaluates each workload and produces one of the following decisions:
 
-## 🚀 Current Implementation Scope
+- `EXECUTE_NOW`
+- `WAIT`
+- `RESCHEDULE`
+- `REJECT`
 
-The initial academic implementation focuses on:
+### Prototype Functionality
 
-- Java-based workload scheduling.
-- Simulated data centre infrastructure and compute nodes.
-- Predefined or manually entered electricity and carbon-intensity data.
-- Rule-based scheduling decisions.
-- Simulated workload execution.
-- Estimated energy and carbon analytics.
+The initial working prototype demonstrates:
 
-Real-time electricity APIs and actual cloud infrastructure integration are potential future enhancements.
+- Role selection and console-based navigation.
+- Workload submission and retrieval.
+- Compute-node resource availability checks.
+- Scheduling and workload decision-making.
+- Resource allocation and release.
+- Execution record creation and status updates.
+- Concurrent execution using Java threads.
+- Workload analytics and report generation.
+- Energy and carbon-related data monitoring.
 
-## 🔮 Future Scope
+## 4. Integration of Java Course Concepts
 
-- Integration with real-time electricity tariff and grid-intensity APIs.
-- Integration with cloud infrastructure.
-- Kubernetes integration for actual container orchestration.
-- Advanced energy-aware scheduling algorithms.
-- Enhanced workload monitoring and analytics.
+AetherGrid integrates important Java programming concepts through its implementation.
 
-## 👥 Project Team
+### Object-Oriented Programming
 
-**Developed by:** Divya Bindra, Aiera uppal, Avni Singh
+- **Encapsulation:** Private attributes with public getter and setter methods.
+- **Inheritance:** Specialized workload classes such as `TrainingWorkload` and `InferenceWorkload` extend the abstract `Workload` class.
+- **Abstraction:** Abstract classes and methods define common workload behaviour.
+- **Polymorphism:** Common workload references support different workload implementations.
+- **Interfaces and class-based design:** Responsibilities are separated across application components.
+- **Factory Design Pattern:** Scheduling policies can be created through a centralized factory.
 
-**Academic Project:** B.E. Computer Science & Engineering (AI & Future Technologies)
+### Collections and Generics
 
-## 📄 License
+- `ArrayList` for storing and processing workloads, compute nodes, and execution records.
+- Generic collections for type-safe data handling.
+- `Comparator` for workload ordering.
+- Java Stream API for filtering, sorting, mapping, and analysing workload data.
 
-This project is developed for academic and educational purposes.
+### Exception Handling
+
+- `try-catch` blocks for handling runtime and database-related errors.
+- Input validation to prevent invalid workload submissions.
+- Exception handling for file operations and CSV imports.
+- `InterruptedException` handling during concurrent execution.
+
+### JDBC and Database Persistence
+
+- Database connectivity using JDBC.
+- `DriverManager` for establishing database connections.
+- SQL operations for inserting, retrieving, and updating records.
+- Persistent storage of workloads, resource allocations, execution records, and grid conditions.
+- Database-backed execution and scheduling records.
+
+### Multithreading and Synchronization
+
+- `Thread` and `Runnable` for concurrent workload execution.
+- `start()` to initiate independent execution threads.
+- `sleep()` to simulate workload execution time.
+- `join()` to wait for execution threads to finish.
+- `synchronized` blocks to protect shared compute-node resources.
+- Thread interruption handling.
+
+### File Handling
+
+- CSV-based workload import.
+- File reading using `BufferedReader` and `FileReader`.
+- Report generation using `BufferedWriter` and `FileWriter`.
+
+### Other Java Concepts
+
+- Lambda expressions.
+- Functional interfaces.
+- Predicates.
+- Static methods and variables.
+- Constructors and method overloading where applicable.
+- Date and time handling using `LocalDateTime`.
+
+## 5. Code Quality, Progress Evidence & Documentation
+
+### Code Quality
+
+AetherGrid follows a modular package structure to separate business logic, database operations, workload processing, scheduling, and execution.
+
+The implementation emphasizes:
+
+- Meaningful class, method, and variable names.
+- Encapsulation and separation of responsibilities.
+- Reusable service and DAO classes.
+- Input validation and exception handling.
+- Structured console output.
+- Database-backed operations.
+- Readable and maintainable Java code.
+
+### Development Environment Setup
+
+**Prerequisites:**
+
+- Java Development Kit (JDK)
+- Apache NetBeans IDE
+- MySQL Server
+- MySQL database named `aethergrid_db`
+
+**Setup Instructions:**
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/uppalaiera24-cyber/Aether-Grid.git
+   ```
+
+2. Open the project in Apache NetBeans.
+
+3. Create the MySQL database:
+
+   ```sql
+   CREATE DATABASE aethergrid_db;
+   ```
+
+4. Configure the database connection details in the project's `DatabaseConnection` class.
+
+5. Ensure the required MySQL JDBC driver is available to the project.
+
+6. Configure the database tables using the project's SQL schema.
+
+7. Clean and Build the project in NetBeans.
+
+8. Run `Main.java` to launch AetherGrid.
+
+### Progress Evidence
+
+Project development and progress can be tracked through:
+
+- Working Java source files and package structure.
+- MySQL database tables and persistent records.
+- Successful project builds in NetBeans.
+- GitHub repository and commit history.
+- Tested workload submission and retrieval.
+- CSV workload import results.
+- Resource allocation and execution records.
+- Concurrent execution demonstrations.
+- Generated workload analytics reports.
+
+### Current Project Status
+
+The core console application and its major modules have been implemented. Workload management, scheduling, infrastructure resource allocation, database connectivity, energy monitoring, analytics, and execution functionality have been developed.
+
+Concurrent workload execution has also been incorporated into the dispatch workflow, with synchronisation to protect shared compute-node resources.
+
+### Pending Work and Future Enhancements
+
+- Improve role-based authentication and authorisation.
+- Enhance execution monitoring and failure recovery.
+- Implement actual AI workload execution.
+- Expand resource optimisation and scheduling strategies.
+- Improve analytics and sustainability visualisations.
+- Develop a graphical user interface.
+- Perform additional integration and stress testing.
+
+---
+
+## Repository
+
+**GitHub:** https://github.com/uppalaiera24-cyber/Aether-Grid
+
+**Project:** AetherGrid – Carbon-Aware AI Workload & Infrastructure Management System
+
+---
+
+*Developed as part of the Programming in Java course (25CSE0202).* 
